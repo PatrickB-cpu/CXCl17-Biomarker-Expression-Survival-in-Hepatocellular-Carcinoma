@@ -1,191 +1,345 @@
-Survival Analysis in Hepatocellular Carcinoma
+# CXCL17 Biomarker Expression & Survival in Hepatocellular Carcinoma
 
-End-to-end survival analysis evaluating the association between CXCL17 biomarker expression and overall survival in patients with hepatocellular carcinoma (HCC).
+[![Language: R](https://img.shields.io/badge/Language-R-276DC3.svg)](https://www.r-project.org/)
+[![Analysis Type](https://img.shields.io/badge/Analysis-Survival%20Analysis-success.svg)]()
+[![Methods](https://img.shields.io/badge/Methods-Cox%20Regression-orange.svg)]()
+[![Project](https://img.shields.io/badge/Project-Duke%20University-blue.svg)]()
 
-This repository demonstrates a complete clinical research workflow including statistical analysis planning, Kaplan-Meier estimation, Cox proportional hazards modeling, assumption testing, model diagnostics, and clinical interpretation using R.
+Survival analysis of **CXCL17 biomarker expression and overall survival in hepatocellular carcinoma (HCC)** using advanced time-to-event methods including Kaplan-Meier estimation, Cox proportional hazards modeling, model diagnostics, and adjusted survival curve estimation.
 
-⸻
+This repository accompanies a graduate-level biostatistics project completed as part of the **Master of Biostatistics Program at Duke University School of Medicine**.
 
-Project Overview
+---
 
-Hepatocellular carcinoma (HCC) is one of the most common causes of cancer-related mortality worldwide. Identifying biomarkers associated with patient prognosis may improve risk stratification and clinical decision-making.
+# Project Overview
 
-This project evaluates whether CXCL17 expression is associated with overall survival while adjusting for clinically relevant prognostic factors.
+Hepatocellular carcinoma (HCC) is among the leading causes of cancer-related mortality worldwide. Identifying prognostic biomarkers may improve patient risk stratification, clinical decision-making, and future therapeutic development.
 
-Study Objective
+This project evaluates whether **CXCL17 biomarker expression** is associated with overall survival among patients diagnosed with hepatocellular carcinoma.
 
-Determine whether CXCL17 biomarker expression is associated with overall survival among patients with hepatocellular carcinoma.
+The analysis follows a structured clinical research workflow commonly used in academic research, pharmaceutical development, and contract research organizations (CROs).
 
-Primary Outcome
+---
 
-* Overall Survival (OS)
+# Key Results
 
-Primary Exposure
+- Evaluated CXCL17 as a potential prognostic biomarker for overall survival.
+- Developed multivariable Cox proportional hazards models adjusting for clinically relevant covariates.
+- Assessed proportional hazards assumptions using Schoenfeld residuals.
+- Identified violations of proportional hazards assumptions and implemented stratified Cox regression.
+- Generated adjusted survival curves and hazard ratio estimates.
+- Produced a publication-style statistical report and formal Statistical Analysis Plan (SAP).
+- Developed a fully reproducible survival analysis workflow in R and R Markdown.
 
-* CXCL17 biomarker expression
-* Evaluated as:
-    * Continuous variable
-    * Dichotomized variable (median split)
+---
 
-⸻
+# Research Question
 
-Key Skills Demonstrated
+## Primary Objective
 
-* Survival Analysis
-* Kaplan-Meier Estimation
-* Log-Rank Testing
-* Cox Proportional Hazards Modeling
-* Clinical Research Methods
-* Statistical Analysis Plan (SAP) Development
-* Proportional Hazards Assumption Testing
-* Schoenfeld Residual Analysis
-* Clinical Data Interpretation
-* Reproducible Research in R
+Determine whether CXCL17 biomarker expression is associated with overall survival in patients diagnosed with hepatocellular carcinoma.
 
-⸻
+## Secondary Objectives
 
-Analysis Workflow
+- Evaluate prognostic value of CXCL17 after adjustment for clinical covariates.
+- Assess proportional hazards assumptions.
+- Investigate nonlinear relationships between biomarkers and survival outcomes.
+- Produce adjusted survival estimates.
+- Develop a reproducible survival analysis workflow suitable for clinical research applications.
 
-flowchart TD
-    A[Clinical Dataset]
-    B[Data Cleaning & Validation]
-    C[Kaplan-Meier Analysis]
-    D[Cox Proportional Hazards Modeling]
-    E[Model Diagnostics]
-    F[PH Assumption Testing]
-    G[Adjusted Survival Estimates]
-    H[Clinical Interpretation]
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    G --> H
+---
 
-⸻
+# Study Population
 
-Methods
+| Characteristic | Description |
+|---------------|-------------|
+| Disease | Hepatocellular Carcinoma (HCC) |
+| Sample Size | 187 Patients |
+| Outcome | Overall Survival |
+| Biomarker | CXCL17 Expression |
+| Analysis Type | Time-to-Event |
+| Statistical Software | R |
 
-Study Population
+---
 
-* Patients diagnosed with hepatocellular carcinoma
-* Sample size: n = 187
+# Statistical Methods
 
-Covariates
+## Kaplan-Meier Survival Analysis
 
-* Tumor Multiplicity
-* Alpha-Fetoprotein (AFP)
-* Aspartate Aminotransferase (AST)
-* Tumor Size
-* Vascular Invasion
-* TNM Stage
+Nonparametric survival curves were estimated to compare survival distributions across CXCL17 expression groups.
 
-Statistical Methods
+Outputs included:
 
-Unadjusted Analysis
+- Kaplan-Meier survival curves
+- Median survival estimates
+- Confidence intervals
+- Number-at-risk tables
 
-* Kaplan-Meier survival estimation
-* Log-rank testing
+---
 
-Adjusted Analysis
+## Log-Rank Testing
 
-Multivariable Cox proportional hazards regression adjusting for:
+Differences in survival distributions were evaluated using the log-rank test.
 
-* Tumor Multiplicity
-* AFP
-* AST
-* Tumor Size
-* Vascular Invasion
-* TNM Stage
+### Hypotheses
 
-Model Diagnostics
+**H₀:** Survival distributions are equal
 
-* Proportional hazards assessment
-* Schoenfeld residual analysis
-* Influential observation assessment
-* Functional form evaluation
+**H₁:** Survival distributions differ
 
-Special Modeling Consideration
+---
 
-BCLC stage demonstrated evidence of proportional hazards violation and was incorporated through stratification methods during adjusted analyses.
+## Cox Proportional Hazards Regression
 
-⸻
+### Unadjusted Model
 
-Results Snapshot
+```r
+Surv(time, status) ~ CXCL17
+```
 
-* 187 patients included
-* CXCL17 evaluated as both continuous and dichotomized exposure
-* Kaplan-Meier and Cox regression analyses completed
-* Multivariable adjustment performed using clinically relevant covariates
-* Proportional hazards assumptions formally assessed
-* Publication-style statistical reporting produced
+### Adjusted Model
 
-⸻
+```r
+Surv(time, status) ~ CXCL17 +
+                     TumorMultiplicity +
+                     AFP +
+                     AST +
+                     TumorSize +
+                     VascularInvasion +
+                     TNM
+```
 
-Repository Structure
+### Stratified Cox Model
 
-.
+Because proportional hazards assumptions were violated for BCLC stage, a stratified Cox model was implemented:
+
+```r
+Surv(time, status) ~ CXCL17 +
+                     TumorMultiplicity +
+                     AFP +
+                     AST +
+                     TumorSize +
+                     VascularInvasion +
+                     TNM +
+                     strata(BCLC)
+```
+
+---
+
+# Covariates
+
+The following clinically relevant covariates were included in multivariable modeling:
+
+| Variable | Clinical Relevance |
+|-----------|------------------|
+| Tumor Multiplicity | Disease burden |
+| AFP | Tumor biomarker |
+| AST | Liver function |
+| Tumor Size | Disease severity |
+| Vascular Invasion | Tumor aggressiveness |
+| TNM Stage | Cancer stage |
+| BCLC Stage | Clinical staging system |
+
+---
+
+# Model Diagnostics
+
+Comprehensive diagnostic procedures were performed to evaluate model validity and assumptions.
+
+## Proportional Hazards Assessment
+
+- Schoenfeld residuals
+- Global proportional hazards testing
+- Covariate-specific proportional hazards testing
+
+## Functional Form Assessment
+
+- Martingale residuals
+- Assessment of linearity assumptions
+- Continuous covariate diagnostics
+
+## Influence Analysis
+
+- Deviance residuals
+- DFBETAs
+- Identification of influential observations
+
+---
+
+# Statistical Analysis Plan (SAP)
+
+A formal Statistical Analysis Plan (SAP) was developed before analysis and included:
+
+- Study objectives
+- Endpoint definitions
+- Variable specifications
+- Covariate selection strategy
+- Modeling procedures
+- Assumption testing procedures
+- Sensitivity analyses
+- Reporting framework
+
+This mirrors the planning process commonly used in clinical trials and observational research studies.
+
+---
+
+# Repository Structure
+
+```text
+CXCL17-Biomarker-Expression-Survival-in-Hepatocellular-Carcinoma/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── SAP/
+│   └── HCC_Survival_Analysis_Plan.pdf
+│
 ├── R/
-│   ├── data_prep.R
-│   ├── km_analysis.R
-│   ├── cox_models.R
-│   └── diagnostics.R
+│   ├── 01_data_cleaning.R
+│   ├── 02_exploratory_analysis.R
+│   ├── 03_kaplan_meier.R
+│   ├── 04_cox_models.R
+│   ├── 05_model_diagnostics.R
+│   └── 06_adjusted_survival_curves.R
 │
-├── output/
-│   ├── figures/
-│   └── tables/
+├── reports/
+│   ├── Final_Report.pdf
+│   └── Figures/
 │
-├── docs/
-│   ├── SAP.pdf
-│   └── Final_Report.pdf
-│
-└── README.md
+├── README.md
+└── LICENSE
+```
 
-⸻
+---
 
-Reproducibility
+# Example Outputs
 
-Analyses were conducted using R and R Markdown.
+The repository includes outputs such as:
 
-Core packages include:
+- Kaplan-Meier survival curves
+- Adjusted survival curves
+- Forest plots of hazard ratios
+- Schoenfeld residual diagnostics
+- Model diagnostic figures
+- Publication-style statistical summaries
 
-Package	Purpose
-survival	Survival modeling
-survminer	Survival visualization
-gtsummary	Publication tables
-tidyverse	Data management
-gt	Reporting
+### Kaplan-Meier Survival Curve
 
-install.packages(
-  c(
-    "survival",
-    "survminer",
-    "gtsummary",
-    "tidyverse",
-    "gt"
-  )
-)
+*Insert figure here*
 
-⸻
+```markdown
+![Kaplan-Meier Curve](figures/km_curve.png)
+```
 
-Clinical Significance
+### Hazard Ratio Forest Plot
 
-This project demonstrates the application of modern survival analysis techniques to evaluate prognostic biomarkers in oncology, emphasizing both statistical rigor and clinical interpretability.
+*Insert figure here*
 
-⸻
+```markdown
+![Forest Plot](figures/forest_plot.png)
+```
 
-Author
+---
 
-Patrick Bautista
+# Reproducibility
 
-M.S. Biostatistics & Bioinformatics
+All analyses were conducted using reproducible research principles.
+
+### Software
+
+- R
+- R Markdown
+- Git
+- GitHub
+
+### Key Packages
+
+- survival
+- survminer
+- tidyverse
+- gtsummary
+- ggplot2
+
+The repository is organized to allow complete reproduction of all analyses from raw data through final reporting.
+
+---
+
+# Skills Demonstrated
+
+## Biostatistics
+
+- Survival Analysis
+- Kaplan-Meier Estimation
+- Log-Rank Testing
+- Cox Proportional Hazards Modeling
+- Stratified Cox Regression
+- Hazard Ratio Interpretation
+- Model Diagnostics
+- Clinical Research Methods
+
+## Programming
+
+- R
+- R Markdown
+- Data Visualization
+- Reproducible Research
+- Statistical Reporting
+- Version Control with Git/GitHub
+
+## Clinical Research
+
+- Biomarker Evaluation
+- Oncology Research
+- Prognostic Modeling
+- Statistical Analysis Plan Development
+- Clinical Data Analysis
+- Publication-Style Reporting
+
+---
+
+# Academic Context
+
+**BIOSTAT 713 – Survival Analysis**
+
 Duke University School of Medicine
 
-Advisor: Marissa Ashner, PhD
+Master of Biostatistics Program
 
-⸻
+This project was completed as an end-to-end survival analysis exercise involving study planning, statistical modeling, assumption assessment, clinical interpretation, and reproducible reporting.
 
-License
+---
 
-Released under the MIT License.
+# Author
+
+## Patrick Bautista
+
+Master of Biostatistics  
+Duke University School of Medicine
+
+### Technical Skills Demonstrated
+
+- Survival Analysis
+- Cox Regression
+- Kaplan-Meier Estimation
+- Clinical Research
+- Statistical Analysis Plans (SAPs)
+- Oncology Analytics
+- R Programming
+- Reproducible Research
+
+---
+
+# Why This Project Matters
+
+Survival analysis is a foundational methodology in clinical research, pharmaceutical development, epidemiology, and real-world evidence studies.
+
+This project demonstrates an end-to-end clinical survival analysis workflow by combining:
+
+- Rigorous statistical methodology
+- Clinical interpretation
+- Reproducible analytical practices
+- Formal statistical planning
+- Publication-quality reporting
+
+The methods demonstrated in this repository closely mirror analyses routinely performed by biostatisticians working in pharmaceutical companies, biotechnology firms, contract research organizations (CROs), academic medical centers, and public health research institutions.
